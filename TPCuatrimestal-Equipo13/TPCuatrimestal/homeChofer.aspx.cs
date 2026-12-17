@@ -12,6 +12,11 @@ namespace TPCuatrimestal
 {
     public partial class homeChofer : System.Web.UI.Page
     {
+        // Clave de Google Maps Embed API: se configura en Web.config (appSettings > GoogleMapsEmbedKey)
+        private static string MapsEmbedKey
+        {
+            get { return System.Configuration.ConfigurationManager.AppSettings["GoogleMapsEmbedKey"]; }
+        }
 
         private List<Viaje> viajes = new List<Viaje>();
 
@@ -94,7 +99,7 @@ namespace TPCuatrimestal
             string provincia = viaje.Origen.Provincia.ToString().Replace(" ", "+");
 
             string domicilio = direccion + "," + localidad + "," + provincia;
-            urlIframe.Attributes.Add("src", "https://www.google.com/maps/embed/v1/place?key=AIzaSyDoBiKY57PiZmKkaMIjWRjSMPZO2i-XJJM&q=" + domicilio);
+            urlIframe.Attributes.Add("src", "https://www.google.com/maps/embed/v1/place?key=" + MapsEmbedKey + "&q=" + domicilio);
         }
 
         protected void btnDetalleViaje_Click(object sender, EventArgs e)
@@ -131,7 +136,7 @@ namespace TPCuatrimestal
 
             string domicilio = direccion + "," + localidad + "," + provincia;
 
-            urlIframe.Attributes.Add("src", "https://www.google.com/maps/embed/v1/place?key=AIzaSyDoBiKY57PiZmKkaMIjWRjSMPZO2i-XJJM&q=" + domicilio);
+            urlIframe.Attributes.Add("src", "https://www.google.com/maps/embed/v1/place?key=" + MapsEmbedKey + "&q=" + domicilio);
         }
 
         // MAPA DESTINO
@@ -147,7 +152,7 @@ namespace TPCuatrimestal
 
             string domicilio = direccion + "," + localidad + "," + provincia;
 
-            urlIframe.Attributes.Add("src", "https://www.google.com/maps/embed/v1/place?key=AIzaSyDoBiKY57PiZmKkaMIjWRjSMPZO2i-XJJM&q=" + domicilio);
+            urlIframe.Attributes.Add("src", "https://www.google.com/maps/embed/v1/place?key=" + MapsEmbedKey + "&q=" + domicilio);
         }
 
         // MENSAJE WHATSAPP
